@@ -206,4 +206,35 @@ if (closeModal) {
 
 // ===== 載入已建立的祝福 =====
 renderWishes();
+// ===== 管理者登入 =====
+const loginBtn = document.getElementById("login-btn");
+
+loginBtn.addEventListener("click", async () => {
+  const email = document.getElementById("login-email").value;
+  const password = document.getElementById("login-password").value;
+  const message = document.getElementById("login-message");
+
+  message.textContent = "登入中⋯⋯";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "登入失敗：" + error.message;
+    return;
+  }
+
+  const { data: isAdmin, error: adminError } =
+    await supabaseClient.rpc("is_wish_admin");
+
+  if (adminError || !isAdmin) {
+    await supabaseClient.auth.signOut();
+    message.textContent = "這個帳號沒有管理者權限。";
+    return;
+  }
+
+  message.textContent = "管理者登入成功！✨";
+});
 
