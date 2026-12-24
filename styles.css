@@ -220,3 +220,70 @@ body {
   }
 }
 
+/* ===== 手繪聖誕樹新版 ===== */
+
+.tree {
+  position: relative;
+  width: min(90vw, 440px);
+  height: 570px;
+  margin: 0 auto;
+  filter: none;
+}
+
+.tree-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ===== 祝福圖示：透明背景 ===== */
+
+#wish-icons {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.wish-icon {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  background: transparent !important;
+  box-shadow: none;
+  cursor: pointer;
+  pointer-events: auto;
+  font-size: 30px;
+  line-height: 1;
+  opacity: .5;
+  filter: grayscale(.35);
+  transition: transform .3s, opacity .3s, filter .3s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.wish-icon:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 1;
+}
+
+.wish-icon.lit {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px #ffd45c);
+}
+
+/* 手機版 */
+@media (max-width: 500px) {
+  .tree {
+    width: 95vw;
+    height: 123vw;
+    max-height: 570px;
+  }
+}
+
+
