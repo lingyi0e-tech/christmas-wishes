@@ -64,12 +64,18 @@ const iconPositions = [
   { x: 70, y: 465 }
 ];
 
-// ===== 顯示祝福圖示 =====
+
+// ===== 顯示祝福圖示與管理清單 =====
 function renderWishes() {
   wishIcons.innerHTML = "";
 
+  const adminWishes = document.getElementById("admin-wishes");
+  if (adminWishes) {
+    adminWishes.innerHTML = "";
+  }
+
   wishes.forEach((wish, index) => {
-    const position = iconPositions[index % iconPositions.length];
+    const position = iconPositions[index];
 
     const item = document.createElement("button");
     item.className = "wish-icon";
@@ -88,8 +94,43 @@ function renderWishes() {
     });
 
     wishIcons.appendChild(item);
+
+    // 管理區的祝福清單
+    if (adminWishes) {
+      const row = document.createElement("div");
+      row.className = "admin-wish-item";
+
+      const info = document.createElement("span");
+      info.textContent = wish.icon + " 祝福 " + (index + 1);
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "撤回";
+      deleteBtn.type = "button";
+
+      deleteBtn.addEventListener("click", () => {
+        const confirmed = confirm("確定要撤回這筆祝福嗎？");
+
+        if (!confirmed) return;
+
+        wishes.splice(index, 1);
+        localStorage.setItem(
+          "christmasWishes",
+          JSON.stringify(wishes)
+        );
+
+        renderWishes();
+        alert("祝福已撤回！");
+      });
+
+      row.appendChild(info);
+      row.appendChild(deleteBtn);
+      adminWishes.appendChild(row);
+    }
   });
 }
+
+
+
 
 // ===== 建立祝福 =====
 if (createWishBtn) {
