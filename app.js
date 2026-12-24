@@ -5,6 +5,18 @@ const musicBtn = document.getElementById("music-btn");
 const wishIcons = document.getElementById("wish-icons");
 const iconPicker = document.getElementById("icon-picker");
 
+const adminIcon = document.getElementById("admin-icon");
+const adminMessage = document.getElementById("admin-message");
+const adminCode = document.getElementById("admin-code");
+const createWishBtn = document.getElementById("create-wish-btn");
+
+const unlockModal = document.getElementById("unlock-modal");
+const unlockBtn = document.getElementById("unlock-btn");
+const wishCode = document.getElementById("wish-code");
+const unlockMessage = document.getElementById("unlock-message");
+const wishMessage = document.getElementById("wish-message");
+const closeModal = document.getElementById("close-modal");
+
 // ===== 飄雪 =====
 if (snow) {
   for (let i = 0; i < 50; i++) {
@@ -36,7 +48,9 @@ if (music && musicBtn) {
   });
 }
 
-// ===== 聖誕樹圖示選擇 =====
+// ===== 祝福資料 =====
+let wishes = JSON.parse(localStorage.getItem("christmasWishes") || "[]");
+let selectedWish = null;
 
 const iconPositions = [
   { x: 35, y: 165 },
@@ -50,72 +64,97 @@ const iconPositions = [
   { x: 70, y: 465 }
 ];
 
-let placedIcons = 0;
+// ===== 顯示祝福圖示 =====
+function renderWishes() {
+  wishIcons.innerHTML = "";
 
-if (iconPicker && wishIcons) {
-  iconPicker.addEventListener("click", (event) => {
-    const button = event.target.closest(".icon-option");
-
-    if (!button) return;
-
-    if (placedIcons >= iconPositions.length) {
-      alert("聖誕樹上的位置已經放滿囉！");
-      return;
-    }
-
-    const position = iconPositions[placedIcons];
+  wishes.forEach((wish, index) => {
+    const position = iconPositions[index % iconPositions.length];
 
     const item = document.createElement("button");
     item.className = "wish-icon";
-    item.textContent = button.dataset.icon;
+    item.textContent = wish.icon;
     item.style.left = position.x + "%";
     item.style.top = position.y + "px";
     item.type = "button";
     item.title = "聖誕祝福";
 
-   item.addEventListener("click", () => {
-  document.getElementById("unlock-modal").classList.remove("hidden");
-  document.getElementById("wish-code").value = "";
-  document.getElementById("unlock-message").textContent = "";
-  document.getElementById("wish-message").textContent = "";
-});
-
+    item.addEventListener("click", () => {
+      selectedWish = wish;
+      unlockModal.classList.remove("hidden");
+      wishCode.value = "";
+      unlockMessage.textContent = "";
+      wishMessage.textContent = "";
+    });
 
     wishIcons.appendChild(item);
-
-    button.classList.add("selected");
-    button.disabled = true;
-
-    placedIcons++;
   });
 }
 
-// ===== 密碼解鎖功能 =====
+// ===== 建立祝福 =====
+if (createWishBtn) {
+  createWishBtn.addEventListener("click", () => {
+    const icon = adminIcon.value;
+    const message = adminMessage.value.trim();
+    const code = adminCode.value.trim();
 
-const unlockModal = document.getElementById("unlock-modal");
-const unlockBtn = document.getElementById("unlock-btn");
-const wishCode = document.getElementById("wish-code");
-const unlockMessage = document.getElementById("unlock-message");
-const wishMessage = document.getElementById("wish-message");
-const closeModal = document.getElementById("close-modal");
+    if (!message) {
+      alert("請先寫下祝福內容！");
+      return;
+    }
 
-// 暫時測試用的祝福
-const testCode = "123456";
-const testWish = "聖誕快樂！願你在新的一年裡，所有期待都能慢慢實現。🎄";
+    if (!/^\d{6}$/.test(code)) {
+      alert("請輸入六位數字密碼！");
+      return;
+    }
 
-unlockBtn.addEventListener("click", () => {
-  if (wishCode.value === testCode) {
-    unlockMessage.textContent = "密碼正確！🎉";
-    wishMessage.textContent = testWish;
-  } else {
-    unlockMessage.textContent = "密碼不正確，請再試一次。";
-    wishMessage.textContent = "";
-  }
-});
+    if (wishes.some(wish => wish.code === code)) {
+      alert("這組密碼已經使用過了，請換一組！");
+      return;
+    }
 
-// 關閉視窗
-closeModal.addEventListener("click", () => {
-  unlockModal.classList.add("hidden");
-});
+    if (wishes.length >= iconPositions.length) {
+      alert("聖誕樹上的位置已經放滿囉！");
+      return;
+    }
 
+    const newWish = { icon, message, code };
+
+    wishes.push(newWish);
+    localStorage.setItem("christmasWishes", JSON.stringify(wishes));
+
+    renderWishes();
+
+    adminMessage.value = "";
+    adminCode.value = "";
+
+    alert("祝福建立成功！🎄");
+  });
+}
+
+// ===== 密碼解鎖 =====
+if (unlockBtn) {
+  unlockBtn.addEventListener("click", () => {
+    if (!selectedWish) return;
+
+    if (wishCode.value === selectedWish.code) {
+      unlockMessage.textContent = "密碼正確！🎉";
+      wishMessage.textContent = selectedWish.message;
+    } else {
+      unlockMessage.textContent = "密碼不正確，請再試一次。";
+      wishMessage.textContent = "";
+    }
+  });
+}
+
+// ===== 關閉視窗 =====
+if (closeModal) {
+  closeModal.addEventListener("click", () => {
+    unlockModal.classList.add("hidden");
+    selectedWish = null;
+  });
+}
+
+// ===== 載入已建立的祝福 =====
+renderWishes();
 
