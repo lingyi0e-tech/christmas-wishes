@@ -225,3 +225,89 @@ body {
   }
 }
 
+/* ===== Creator's Room 管理介面 ===== */
+
+.admin-section {
+  width: min(90%, 480px);
+  margin: 20px auto 100px;
+  text-align: center;
+}
+
+.admin-section h2 {
+  color: #f7dfaa;
+  letter-spacing: 2px;
+}
+
+.admin-section > p {
+  color: #d8cbb2;
+  font-size: 14px;
+}
+
+.admin-panel {
+  margin-top: 25px;
+  padding: 28px 22px;
+  background: rgba(9, 35, 27, .85);
+  border: 1px solid #b99b68;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px #0005;
+  text-align: left;
+}
+
+.admin-panel h3 {
+  color: #f7dfaa;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.admin-panel label {
+  display: block;
+  color: #e8d8bb;
+  margin: 18px 0 8px;
+  font-size: 14px;
+}
+
+.admin-panel select,
+.admin-panel textarea,
+.admin-panel input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #a88c60;
+  border-radius: 9px;
+  background: #102c25;
+  color: #fff8e8;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.admin-panel textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.admin-panel select:focus,
+.admin-panel textarea:focus,
+.admin-panel input:focus {
+  outline: 2px solid #e5c783;
+}
+
+#create-wish-btn {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: 1px solid #e3c78d;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #a17c43, #79552e);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#create-wish-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px #e3c78d55;
+}
+
+
