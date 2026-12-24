@@ -1,3 +1,11 @@
+// ===== Supabase 連線 =====
+const SUPABASE_URL = "https://xeeqrwapyezgopcusgal.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_kikBNxOZhkw45rvRBqdMaA_w74CEZHv";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 const snow = document.getElementById("snow");
 const music = document.getElementById("christmas-music");
