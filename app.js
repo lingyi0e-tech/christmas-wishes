@@ -1,5 +1,5 @@
 // ===== Supabase 連線 =====
-const SUPABASE_URL = "https://xeeqrwapyezgopcusgal.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://xeeqrwapyezgopcusgal.supabase.co";
 const SUPABASE_KEY = "sb_publishable_kikBNxOZhkw45rvRBqdMaA_w74CEZHv";
 
 const supabaseClient = window.supabase.createClient(
@@ -115,20 +115,37 @@ function renderWishes() {
       deleteBtn.textContent = "撤回";
       deleteBtn.type = "button";
 
-      deleteBtn.addEventListener("click", () => {
-        const confirmed = confirm("確定要撤回這筆祝福嗎？");
+    deleteBtn.addEventListener("click", async () => {
+  const { data: { session } } =
+    await supabaseClient.auth.getSession();
 
-        if (!confirmed) return;
+  if (!session) {
+    alert("請先登入管理者帳號！");
+    return;
+  }
 
-        wishes.splice(index, 1);
-        localStorage.setItem(
-          "christmasWishes",
-          JSON.stringify(wishes)
-        );
+  const { data: isAdmin, error } =
+    await supabaseClient.rpc("is_wish_admin");
 
-        renderWishes();
-        alert("祝福已撤回！");
-      });
+  if (error || !isAdmin) {
+    alert("你沒有管理者權限！");
+    return;
+  }
+
+  const confirmed = confirm("確定要撤回這筆祝福嗎？");
+
+  if (!confirmed) return;
+
+  wishes.splice(index, 1);
+
+  localStorage.setItem(
+    "christmasWishes",
+    JSON.stringify(wishes)
+  );
+
+  renderWishes();
+  alert("祝福已撤回！");
+});
 
       row.appendChild(info);
       row.appendChild(deleteBtn);
@@ -142,7 +159,21 @@ function renderWishes() {
 
 // ===== 建立祝福 =====
 if (createWishBtn) {
-  createWishBtn.addEventListener("click", () => {
+  createWishBtn.addEventListener("click", async () => {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+
+  if (!session) {
+    alert("請先登入管理者帳號！");
+    return;
+  }
+
+  const { data: isAdmin, error } =
+    await supabaseClient.rpc("is_wish_admin");
+
+  if (error || !isAdmin) {
+    alert("你沒有管理者權限！");
+    return;
+  }
     const icon = adminIcon.value;
     const message = adminMessage.value.trim();
     const code = adminCode.value.trim();
