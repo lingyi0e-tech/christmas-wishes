@@ -33,30 +33,59 @@ musicBtn.addEventListener("click", async () => {
   }
 });
 
-// 祝福圖示區域
-const wishIcons = document.getElementById("wish-icons");
 
-const sampleWishes = [
-  { icon: "🎸", x: 35, y: 190 },
-  { icon: "☃️", x: 65, y: 250 },
-  { icon: "🎁", x: 50, y: 330 },
-  { icon: "⭐", x: 30, y: 400 },
-  { icon: "🔔", x: 70, y: 440 }
+// ===== 祝福圖示選擇功能 =====
+
+const wishIcons = document.getElementById("wish-icons");
+const iconPicker = document.getElementById("icon-picker");
+
+// 聖誕樹上可以放置圖示的位置
+const iconPositions = [
+  { x: 35, y: 165 },
+  { x: 65, y: 205 },
+  { x: 48, y: 250 },
+  { x: 25, y: 300 },
+  { x: 75, y: 325 },
+  { x: 40, y: 365 },
+  { x: 60, y: 405 },
+  { x: 30, y: 445 },
+  { x: 70, y: 465 }
 ];
 
-sampleWishes.forEach((wish) => {
-  const item = document.createElement("button");
+let placedIcons = 0;
 
+// 點擊底下的圖示
+iconPicker.addEventListener("click", (event) => {
+  const button = event.target.closest(".icon-option");
+
+  if (!button) return;
+
+  // 位置已經放滿
+  if (placedIcons >= iconPositions.length) {
+    alert("聖誕樹上的位置已經放滿囉！");
+    return;
+  }
+
+  const position = iconPositions[placedIcons];
+
+  // 建立新的樹上圖示
+  const item = document.createElement("button");
   item.className = "wish-icon";
-  item.textContent = wish.icon;
-  item.style.left = wish.x + "%";
-  item.style.top = wish.y + "px";
+  item.textContent = button.dataset.icon;
+  item.style.left = position.x + "%";
+  item.style.top = position.y + "px";
+  item.type = "button";
   item.title = "聖誕祝福";
 
   item.addEventListener("click", () => {
-    alert("這是祝福圖示！完整解鎖功能稍後會接上。");
+    alert("專屬祝福解鎖功能即將加入！");
   });
 
   wishIcons.appendChild(item);
+
+  // 標示目前選取的圖示
+  button.classList.add("selected");
+
+  placedIcons++;
 });
 
