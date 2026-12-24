@@ -73,9 +73,13 @@ if (iconPicker && wishIcons) {
     item.type = "button";
     item.title = "聖誕祝福";
 
-    item.addEventListener("click", () => {
-      alert("專屬祝福解鎖功能即將加入！");
-    });
+   item.addEventListener("click", () => {
+  document.getElementById("unlock-modal").classList.remove("hidden");
+  document.getElementById("wish-code").value = "";
+  document.getElementById("unlock-message").textContent = "";
+  document.getElementById("wish-message").textContent = "";
+});
+
 
     wishIcons.appendChild(item);
 
@@ -85,4 +89,33 @@ if (iconPicker && wishIcons) {
     placedIcons++;
   });
 }
+
+// ===== 密碼解鎖功能 =====
+
+const unlockModal = document.getElementById("unlock-modal");
+const unlockBtn = document.getElementById("unlock-btn");
+const wishCode = document.getElementById("wish-code");
+const unlockMessage = document.getElementById("unlock-message");
+const wishMessage = document.getElementById("wish-message");
+const closeModal = document.getElementById("close-modal");
+
+// 暫時測試用的祝福
+const testCode = "123456";
+const testWish = "聖誕快樂！願你在新的一年裡，所有期待都能慢慢實現。🎄";
+
+unlockBtn.addEventListener("click", () => {
+  if (wishCode.value === testCode) {
+    unlockMessage.textContent = "密碼正確！🎉";
+    wishMessage.textContent = testWish;
+  } else {
+    unlockMessage.textContent = "密碼不正確，請再試一次。";
+    wishMessage.textContent = "";
+  }
+});
+
+// 關閉視窗
+closeModal.addEventListener("click", () => {
+  unlockModal.classList.add("hidden");
+});
+
 
