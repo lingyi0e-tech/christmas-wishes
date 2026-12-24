@@ -14,14 +14,95 @@
   </header>
   <main>
     <section class="tree-section">
-      <div class="tree">
-        <div class="tree-star">★</div>
-        <div class="tree-layer layer-one"></div>
-        <div class="tree-layer layer-two"></div>
-        <div class="tree-layer layer-three"></div>
-        <div class="tree-trunk"></div>
-        <div id="wish-icons"></div>
-      </div>
+    v<div class="tree">
+  <svg class="tree-art" viewBox="0 0 440 570"
+       xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="soft-glow">
+        <feGaussianBlur stdDeviation="5" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <filter id="rough">
+        <feTurbulence type="fractalNoise"
+          baseFrequency=".035" numOctaves="3"
+          seed="8" result="noise"/>
+        <feDisplacementMap in="SourceGraphic"
+          in2="noise" scale="5"/>
+      </filter>
+    </defs>
+    <!-- 樹頂星星 -->
+    <path d="M220 12 L235 48 L275 51 L245 76
+      L255 113 L220 92 L185 113 L195 76
+      L165 51 L205 48 Z"
+      fill="#ffd45c" filter="url(#soft-glow)"/>
+    <!-- 聖誕樹主體 -->
+    <path d="M220 75
+      C190 110 185 130 155 155
+      C180 148 175 170 135 190
+      C160 185 155 210 110 235
+      C145 225 135 255 85 285
+      C125 270 115 305 65 335
+      C105 325 100 355 45 385
+      C100 375 95 410 35 445
+      C110 430 115 470 220 485
+      C325 470 330 430 405 445
+      C345 410 340 375 395 385
+      C340 355 335 325 375 335
+      C325 305 315 270 355 285
+      C305 255 295 225 330 235
+      C285 210 280 185 305 190
+      C265 170 260 148 285 155
+      C255 130 250 110 220 75 Z"
+      fill="#276b43" filter="url(#rough)"/>
+    <!-- 樹枝層次 -->
+    <g fill="none" stroke-linecap="round"
+       filter="url(#rough)">
+      <path d="M190 145 Q220 170 270 175"
+        stroke="#4c9960" stroke-width="13"/>
+      <path d="M145 215 Q220 250 310 240"
+        stroke="#4c9960" stroke-width="15"/>
+      <path d="M105 290 Q220 335 350 310"
+        stroke="#4c9960" stroke-width="17"/>
+      <path d="M75 365 Q220 420 375 385"
+        stroke="#4c9960" stroke-width="19"/>
+      <path d="M55 430 Q220 485 390 440"
+        stroke="#4c9960" stroke-width="18"/>
+    </g>
+    <!-- 彩色燈泡 -->
+    <g filter="url(#soft-glow)">
+      <g fill="#ffd45c">
+        <circle cx="195" cy="155" r="5"/>
+        <circle cx="250" cy="185" r="5"/>
+        <circle cx="155" cy="240" r="5"/>
+        <circle cx="285" cy="270" r="5"/>
+        <circle cx="110" cy="330" r="5"/>
+        <circle cx="220" cy="350" r="5"/>
+        <circle cx="330" cy="375" r="5"/>
+        <circle cx="155" cy="420" r="5"/>
+        <circle cx="275" cy="445" r="5"/>
+      </g>
+      <g fill="#e84b3c">
+        <circle cx="220" cy="195" r="6"/>
+        <circle cx="290" cy="225" r="6"/>
+        <circle cx="190" cy="285" r="6"/>
+        <circle cx="320" cy="325" r="6"/>
+        <circle cx="125" cy="390" r="6"/>
+        <circle cx="245" cy="405" r="6"/>
+      </g>
+    </g>
+    <!-- 樹幹 -->
+    <rect x="195" y="475" width="50" height="65"
+      rx="8" fill="#80513a"/>
+    <!-- 紅色樹底布 -->
+    <ellipse cx="220" cy="545" rx="105" ry="19"
+      fill="#bd3935"/>
+  </svg>
+  <div id="wish-icons"></div>
+</div>
+      
     </section>
     <section class="wish-section">
       <h2>Find Your Christmas Wish</h2>
