@@ -310,4 +310,52 @@ body {
   box-shadow: 0 5px 18px #e3c78d55;
 }
 
+/* ===== 已建立祝福清單 ===== */
+
+.admin-wish-list {
+  margin-top: 35px;
+  padding-top: 22px;
+  border-top: 1px solid #b99b68;
+}
+
+.admin-wish-list h3 {
+  color: #f7dfaa;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.admin-wish-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(185, 155, 104, .45);
+  border-radius: 12px;
+  color: #fff8e8;
+}
+
+.admin-wish-item span {
+  font-size: 15px;
+}
+
+.admin-wish-item button {
+  padding: 7px 16px;
+  border: 1px solid #d9a0a0;
+  border-radius: 20px;
+  background: rgba(130, 45, 45, .35);
+  color: #ffe1df;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .2s;
+}
+
+.admin-wish-item button:hover {
+  background: #873f3f;
+  transform: translateY(-2px);
+}
+
+
 
