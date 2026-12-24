@@ -286,4 +286,52 @@ body {
   }
 }
 
+/* ===== 圖示選擇區 ===== */
+
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  width: min(90%, 420px);
+  margin: 30px auto;
+}
+
+.icon-option {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none !important;
+  outline: none;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+  font-size: 38px;
+  padding: 12px 0;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform .2s, filter .2s;
+}
+
+.icon-option:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 10px #ffdc83);
+}
+
+.icon-option.selected {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 12px #ffdc83);
+}
+
+/* 手機版圖示排列 */
+
+@media (max-width: 500px) {
+  .icon-picker {
+    gap: 10px;
+  }
+
+  .icon-option {
+    font-size: 32px;
+  }
+}
+
+
 
