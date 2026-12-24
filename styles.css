@@ -43,84 +43,52 @@ body {
   position: relative;
   width: min(90vw, 440px);
   height: 570px;
-  filter: drop-shadow(0 15px 25px #0008);
+  margin: 0 auto;
 }
 
-.tree-layer {
+.tree-art {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: solid transparent;
-  border-right: solid transparent;
-  border-bottom: solid #174d35;
-  filter: drop-shadow(0 5px 5px #0005);
-}
-
-.layer-one {
-  top: 65px;
-  border-left-width: 125px;
-  border-right-width: 125px;
-  border-bottom-width: 190px;
-}
-
-.layer-two {
-  top: 165px;
-  border-left-width: 165px;
-  border-right-width: 165px;
-  border-bottom-width: 230px;
-  border-bottom-color: #123f2d;
-}
-
-.layer-three {
-  top: 285px;
-  border-left-width: 205px;
-  border-right-width: 205px;
-  border-bottom-width: 250px;
-  border-bottom-color: #0e3527;
-}
-
-.tree-trunk {
-  position: absolute;
-  top: 505px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 55px;
-  height: 65px;
-  background: linear-gradient(90deg, #59351e, #95613b, #59351e);
-}
-
-.tree-star {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #ffdf80;
-  font-size: 55px;
-  text-shadow: 0 0 20px #ffd66b;
-  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 #wish-icons {
   position: absolute;
   inset: 0;
   z-index: 4;
+  pointer-events: none;
 }
 
 .wish-icon {
   position: absolute;
   transform: translate(-50%, -50%);
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  background: transparent !important;
+  box-shadow: none;
   cursor: pointer;
-  font-size: 28px;
-  opacity: .45;
-  filter: grayscale(.5);
-  transition: .3s;
+  pointer-events: auto;
+  font-size: 30px;
+  line-height: 1;
+  opacity: .85;
+  filter: grayscale(.1);
+  transition: transform .3s, opacity .3s, filter .3s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.wish-icon:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 1;
 }
 
 .wish-icon.lit {
   opacity: 1;
-  filter: drop-shadow(0 0 12px gold);
+  filter: drop-shadow(0 0 10px #ffd45c);
 }
 
 .wish-section {
@@ -131,6 +99,35 @@ body {
 .wish-section h2 {
   color: #f7dfaa;
   letter-spacing: 2px;
+}
+
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  width: min(90%, 420px);
+  margin: 30px auto;
+}
+
+.icon-option {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none !important;
+  outline: none;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+  font-size: 38px;
+  padding: 12px 0;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform .2s, filter .2s;
+}
+
+.icon-option:hover,
+.icon-option.selected {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 12px #ffdc83);
 }
 
 .modal {
@@ -214,116 +211,11 @@ body {
 
 @media (max-width: 500px) {
   .tree {
-    transform: scale(.85);
-    transform-origin: top center;
-    margin-bottom: -80px;
-  }
-}
-
-/* ===== 手繪聖誕樹新版 ===== */
-
-.tree {
-  position: relative;
-  width: min(90vw, 440px);
-  height: 570px;
-  margin: 0 auto;
-  filter: none;
-}
-
-.tree-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* ===== 祝福圖示：透明背景 ===== */
-
-#wish-icons {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.wish-icon {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  padding: 0;
-  margin: 0;
-  border: none;
-  outline: none;
-  background: transparent !important;
-  box-shadow: none;
-  cursor: pointer;
-  pointer-events: auto;
-  font-size: 30px;
-  line-height: 1;
-  opacity: .5;
-  filter: grayscale(.35);
-  transition: transform .3s, opacity .3s, filter .3s;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.wish-icon:hover {
-  transform: translate(-50%, -50%) scale(1.2);
-  opacity: 1;
-}
-
-.wish-icon.lit {
-  opacity: 1;
-  filter: drop-shadow(0 0 10px #ffd45c);
-}
-
-/* 手機版 */
-@media (max-width: 500px) {
-  .tree {
     width: 95vw;
     height: 123vw;
     max-height: 570px;
   }
-}
 
-/* ===== 圖示選擇區 ===== */
-
-.icon-picker {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  width: min(90%, 420px);
-  margin: 30px auto;
-}
-
-.icon-option {
-  appearance: none;
-  -webkit-appearance: none;
-  border: none !important;
-  outline: none;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: inherit;
-  font-size: 38px;
-  padding: 12px 0;
-  cursor: pointer;
-  border-radius: 50%;
-  transition: transform .2s, filter .2s;
-}
-
-.icon-option:hover {
-  transform: scale(1.2);
-  filter: drop-shadow(0 0 10px #ffdc83);
-}
-
-.icon-option.selected {
-  transform: scale(1.2);
-  filter: drop-shadow(0 0 12px #ffdc83);
-}
-
-/* 手機版圖示排列 */
-
-@media (max-width: 500px) {
   .icon-picker {
     gap: 10px;
   }
@@ -332,6 +224,4 @@ body {
     font-size: 32px;
   }
 }
-
-
 
