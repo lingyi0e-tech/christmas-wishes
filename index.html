@@ -132,6 +132,50 @@
   </div>
   <div id="wish-list"></div>
 </section>
+<section class="admin-section">
+  <h2>Creator's Room ✨</h2>
+  <p>只有管理者可以建立聖誕祝福</p>
+  <div class="admin-panel">
+    <h3>建立新的祝福</h3>
+    <label for="admin-icon">選擇圖示</label>
+    <select id="admin-icon">
+      <option value="🎸">🎸 吉他</option>
+      <option value="☃️">☃️ 雪人</option>
+      <option value="🎁">🎁 禮物</option>
+      <option value="⭐">⭐ 星星</option>
+      <option value="🔔">🔔 鈴鐺</option>
+      <option value="🎄">🎄 聖誕樹</option>
+      <option value="🧸">🧸 泰迪熊</option>
+      <option value="🍪">🍪 餅乾</option>
+      <option value="🦌">🦌 麋鹿</option>
+      <option value="🕯️">🕯️ 蠟燭</option>
+      <option value="❄️">❄️ 雪花</option>
+      <option value="❤️">❤️ 愛心</option>
+      <option value="🎀">🎀 蝴蝶結</option>
+      <option value="🍬">🍬 糖果</option>
+      <option value="🪽">🪽 翅膀</option>
+      <option value="🌙">🌙 月亮</option>
+    </select>
+    <label for="admin-message">祝福內容</label>
+    <textarea
+      id="admin-message"
+      placeholder="寫下你想送給對方的祝福……"
+      rows="5"
+    ></textarea>
+    <label for="admin-code">六位數專屬密碼</label>
+    <input
+      id="admin-code"
+      type="text"
+      inputmode="numeric"
+      maxlength="6"
+      placeholder="例如：123456"
+    >
+    <button id="create-wish-btn" type="button">
+      建立祝福
+    </button>
+  </div>
+</section>
+
 
 
   </main>
